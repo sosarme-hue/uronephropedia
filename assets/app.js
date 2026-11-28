@@ -289,7 +289,7 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
 (function(){
-  var ID=''; /* Google Analytics de Uronephropedia: pon aquí el ID cuando exista; solo se carga si el visitante acepta las cookies */
+  var ID='G-CDP3XK4VJ7'; /* Google Analytics de Uronephropedia: pon aquí el ID cuando exista; solo se carga si el visitante acepta las cookies */
   function cargar(){if(!ID||window.gaCargado)return;window.gaCargado=true;gtag('consent','update',{analytics_storage:'granted'});
     var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);gtag('js',new Date());gtag('config',ID);}
   function borrar(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga/.test(n))['','.uronephropedia.com','uronephropedia.com'].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'');});});}
