@@ -2,7 +2,7 @@
 // Descarga en el servidor las imágenes de Wikimedia Commons de lista.json (solo upload.wikimedia.org)
 // a assets/img/<clave>.jpg (máx. 960 px). Cada visita hace una tanda; se puede repetir hasta que diga «Faltan: 0».
 header('Content-Type: text/plain; charset=utf-8');
-@set_time_limit(280);
+@set_time_limit(90);
 $L = json_decode(file_get_contents(__DIR__ . '/lista.json'), true) ?: [];
 $dir = realpath(__DIR__ . '/../assets/img');
 $hechas = 0; $fallos = []; $t0 = time();
@@ -10,7 +10,7 @@ foreach ($L as $k => $url) {
     if (!preg_match('/^[a-z0-9-]+$/', $k) || strpos($url, 'https://upload.wikimedia.org/') !== 0) continue;
     $dest = "$dir/$k.jpg";
     if (is_file($dest)) continue;
-    if (time() - $t0 > 240) break;
+    if (time() - $t0 > 40) break;
     $ch = curl_init($url);
     curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 60,
         CURLOPT_USERAGENT => 'UronephropediaImages/1.0 (https://uronephropedia.com/)']);
